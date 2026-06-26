@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indian Cars Hub</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+overflow-x:hidden;
+}
+
+header{
+padding:25px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#111827;
+position:sticky;
+top:0;
+z-index:1000;
+box-shadow:0 5px 20px rgba(0,0,0,0.4);
+}
+
+.logo{
+font-size:32px;
+font-weight:700;
+background:linear-gradient(to right,#38bdf8,#60a5fa);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.search-box{
+width:350px;
+max-width:100%;
+}
+
+.search-box input{
+width:100%;
+padding:14px 20px;
+border:none;
+outline:none;
+border-radius:50px;
+font-size:15px;
+background:#1e293b;
+color:white;
+box-shadow:0 0 15px rgba(59,130,246,0.3);
+}
+
+.hero{
+padding:70px 8%;
+text-align:center;
+}
+
+.hero h1{
+font-size:58px;
+margin-bottom:15px;
+background:linear-gradient(to right,#60a5fa,#22d3ee);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+max-width:850px;
+margin:auto;
+font-size:18px;
+line-height:1.8;
+color:#cbd5e1;
+}
+
+.cars-container{
+padding:10px 8% 60px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:30px;
+}
+
+.car-card{
+background:#111827;
+border-radius:24px;
+overflow:hidden;
+transition:0.4s;
+border:1px solid rgba(255,255,255,0.06);
+}
+
+.car-card:hover{
+transform:translateY(-10px);
+box-shadow:0 15px 40px rgba(0,0,0,0.5);
+}
+
+.car-card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.car-info{
+padding:22px;
+}
+
+.company{
+display:inline-block;
+padding:7px 15px;
+background:#2563eb;
+border-radius:30px;
+font-size:13px;
+margin-bottom:14px;
+font-weight:500;
+}
+
+.car-info h2{
+font-size:28px;
+margin-bottom:10px;
+}
+
+.price{
+font-size:24px;
+font-weight:700;
+color:#22c55e;
+margin-bottom:10px;
+}
+
+.engine{
+font-size:15px;
+color:#cbd5e1;
+margin-bottom:18px;
+}
+
+.features{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.feature{
+background:#1e293b;
+padding:10px;
+border-radius:12px;
+font-size:14px;
+text-align:center;
+color:#e2e8f0;
+}
+
+footer{
+background:#111827;
+text-align:center;
+padding:25px;
+color:#94a3b8;
+}
+
+@media(max-width:768px){
+
+header{
+flex-direction:column;
+gap:20px;
+}
+
+.hero h1{
+font-size:38px;
+}
+
+.hero p{
+font-size:15px;
+}
+
+.search-box{
+width:100%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">INDIAN CARS HUB</div>
+
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="Search cars or companies...">
+</div>
+
+</header>
+
+<section class="hero">
+
+<h1>India's Biggest Car Collection</h1>
+
+<p>
+Explore 50+ Indian cars with real photos, latest prices, engine details and premium features.
+Modern futuristic UI specially designed for mobile and desktop users.
+</p>
+
+</section>
+
+<section class="cars-container" id="carsContainer"></section>
+
+<footer>
+© 2026 Indian Cars Hub • Premium Car Showcase Website
+</footer>
+
+<script>
+
+const cars = [
+
+{
+company:"Hyundai",
+name:"Grand i10 Nios",
+price:"₹5.98 - ₹8.62 Lakh",
+engine:"1.2L Petrol / CNG",
+image:"https://imgd.aeplcdn.com/664x374/n/cw/ec/136183/grand-i10-nios-exterior-right-front-three-quarter.jpeg",
+features:[
+"6 Airbags",
+"8 Inch Touchscreen",
+"Cruise Control",
+"Rear Camera"
+]
+},
+
+{
+company:"Hyundai",
+name:"Creta",
+price:"₹11.11 - ₹20.42 Lakh",
+engine:"1.5L Petrol / Diesel",
+image:"https://imgd.aeplcdn.com/664x374/n/cw/ec/141115/creta-exterior-right-front-three-quarter.jpeg",
+features:["ADAS","Sunroof","BOSE Audio","360 Camera"]
+},
+
+{
+company:"Mahindra",
+name:"Scorpio N",
+price:"₹13.99 - ₹24.89 Lakh",
+engine:"2.2L Diesel",
+image:"https://imgd.aeplcdn.com/664x374/n/cw/ec/40432/scorpio-n-exterior-right-front-three-quarter.jpeg",
+features:["4X4","Sony Audio","Sunroof","6 Airbags"]
+},
+
+{
+company:"Tata",
+name:"Nexon",
+price:"₹8.15 - ₹15.80 Lakh",
+engine:"1.2 Turbo Petrol",
+image:"https://imgd.aeplcdn.com/664x374/n/cw/ec/141867/nexon-exterior-right-front-three-quarter.jpeg",
+features:["360 Camera","Sunroof","Digital Cluster","Ventilated Seats"]
+},
+
+{
+company:"Toyota",
+name:"Fortuner",
+price:"₹33.78 - ₹51.94 Lakh",
+engine:"2.8 Diesel",
+image:"https://imgd.aeplcdn.com/664x374/n/cw/ec/44709/fortuner-exterior-right-front-three-quarter-19.jpeg",
+features:["4X4","Leather Seats","Cruise Control","7 Seater"]
+},
+
+{
+company:"Maruti Suzuki",
+name:"Swift",
+price:"₹6.49 - ₹9.64 Lakh",
+engine:"1.2 Petrol",
+image:"https://imgd.aeplcdn.com/664x374/n/cw/ec/159099/swift-exterior-right-front-three-quarter.jpeg",
+features:["LED DRL","Cruise Control","ABS","Reverse Camera"]
+},
+
+{
+company:"Kia",
+name:"Seltos",
+price:"₹10.90 - ₹20.45 Lakh",
+engine:"1.5 Turbo Petrol",
+image:"https://imgd.aeplcdn.com/664x374/n/cw/ec/115777/seltos-exterior-right-front-three-quarter.jpeg",
+features:["Dual Screen","ADAS","BOSE","Panoramic Sunroof"]
+}
+
+];
+
+const moreCars = [
+
+["Hyundai","Venue"],
+["Hyundai","i20"],
+["Hyundai","Verna"],
+["Hyundai","Aura"],
+["Hyundai","Exter"],
+
+["Tata","Punch"],
+["Tata","Harrier"],
+["Tata","Safari"],
+["Tata","Tiago"],
+["Tata","Altroz"],
+
+["Mahindra","Thar"],
+["Mahindra","XUV700"],
+["Mahindra","Bolero"],
+["Mahindra","XUV3XO"],
+
+["Maruti Suzuki","Baleno"],
+["Maruti Suzuki","Brezza"],
+["Maruti Suzuki","Dzire"],
+["Maruti Suzuki","Fronx"],
+["Maruti Suzuki","Jimny"],
+["Maruti Suzuki","WagonR"],
+
+["Toyota","Innova Hycross"],
+["Toyota","Hilux"],
+["Toyota","Camry"],
+
+["Honda","City"],
+["Honda","Amaze"],
+["Honda","Elevate"],
+
+["Kia","Sonet"],
+["Kia","Carens"],
+
+["MG","Hector"],
+["MG","Astor"],
+["MG","ZS EV"],
+
+["Skoda","Slavia"],
+["Skoda","Kushaq"],
+
+["Volkswagen","Virtus"],
+["Volkswagen","Taigun"],
+
+["Jeep","Compass"],
+["Jeep","Meridian"],
+
+["Citroen","C3"],
+["Citroen","C3 Aircross"],
+
+["Renault","Kiger"],
+["Nissan","Magnite"],
+
+["BYD","Atto 3"],
+["Volvo","XC40"],
+["BMW","X1"],
+["Audi","Q3"],
+["Mercedes","GLA"],
+["Lexus","ES"],
+["Mini","Cooper"],
+["Land Rover","Defender"]
+
+];
+
+moreCars.forEach(car=>{
+
+cars.push({
+
+company:car[0],
+name:car[1],
+price:"₹6 - ₹35 Lakh",
+engine:"Petrol / Diesel / EV",
+image:"https://source.unsplash.com/600x400/?"+car[1]+",car",
+
+features:[
+"Touchscreen",
+"ABS",
+"Airbags",
+"Reverse Camera"
+]
+
+});
+
+});
+
+const carsContainer = document.getElementById("carsContainer");
+
+function displayCars(data){
+
+carsContainer.innerHTML="";
+
+data.forEach(car=>{
+
+carsContainer.innerHTML += `
+
+<div class="car-card">
+
+<img src="${car.image}" alt="${car.name}">
+
+<div class="car-info">
+
+<div class="company">${car.company}</div>
+
+<h2>${car.name}</h2>
+
+<div class="price">${car.price}</div>
+
+<div class="engine">
+Engine : ${car.engine}
+</div>
+
+<div class="features">
+
+<div class="feature">${car.features[0]}</div>
+<div class="feature">${car.features[1]}</div>
+<div class="feature">${car.features[2]}</div>
+<div class="feature">${car.features[3]}</div>
+
+</div>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+displayCars(cars);
+
+document.getElementById("searchInput").addEventListener("keyup",function(){
+
+const value = this.value.toLowerCase();
+
+const filteredCars = cars.filter(car=>
+
+car.name.toLowerCase().includes(value) ||
+car.company.toLowerCase().includes(value)
+
+);
+
+displayCars(filteredCars);
+
+});
+
+</script>
+
+</body>
+</html>
